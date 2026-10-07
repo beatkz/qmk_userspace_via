@@ -238,11 +238,8 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                 layer_off(_NICOLA); // _NICOLA レイヤーをオフ
                 nicola_off(); // NICOLA モードをオフ
                 nicola_active = false; // NICOLA モード状態を更新
-                #ifdef OS_WINDOWS
-                tap_code(KC_INT5); // 無変換キーで IME をオフ
-                #elif OS_MAC
                 tap_code(KC_LNG2); // Mac の日本語入力オフ
-                #endif
+                tap_code(KC_INT5); // 無変換キーで IME をオフ
             }
             // NICOLA モードがオンの場合、IME 制御キーを送信せず、モードとレイヤーを維持
             fn_pressed = false;
@@ -257,11 +254,8 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             nicola_active = true; // NICOLA モード状態を更新
             fn_pressed = true; // NCL_ON でも fn_pressed を設定
             fn_pressed_time = timer_read(); // 押下時刻を記録
-            #ifdef OS_WINDOWS
-            tap_code(KC_INT4); // 変換キーで IME をオン
-            #elif OS_MAC
             tap_code(KC_LNG1); // Mac の日本語入力オン
-            #endif
+            tap_code(KC_INT4); // 変換キーで IME をオン
         }
         return false;
         break;
