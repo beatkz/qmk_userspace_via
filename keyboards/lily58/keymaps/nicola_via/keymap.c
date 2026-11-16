@@ -184,7 +184,7 @@ static void render_logo(void) {
     oled_write_P(logo, false);
 }
 
-void oled_write_layer_state(void){
+/*void oled_write_layer_state(void){
     // Host Keyboard Layer Status
     oled_write_P(PSTR("L:"), false);
 
@@ -203,6 +203,19 @@ void oled_write_layer_state(void){
         break;
     default:
         oled_write_ln_P(PSTR("-  "), false);
+    }
+}*/
+
+static char to_1x(uint8_t x) {
+    x &= 0x0f;
+    return x < 10 ? x + '0' : x + 'a' - 10;
+}
+
+void oled_write_layer_state(void){
+    // Host Keyboard Layer Status
+    oled_write_P(PSTR("Layer"), false);
+    for (uint8_t i = 1; i < 6; i++) {
+        oled_write_char((layer_state_is(i) ? to_1x(i) : '-'), false);
     }
 }
 
