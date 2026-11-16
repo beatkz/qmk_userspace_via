@@ -166,10 +166,10 @@ void matrix_init_user(void) {
 #ifdef OLED_ENABLE
 
 oled_rotation_t oled_init_user(oled_rotation_t rotation) {
-  if (!is_keyboard_master()){
-    return OLED_ROTATION_180;  // flips the display 180 degrees if offhand
-  } else{
+  if (is_keyboard_master()){
     return OLED_ROTATION_270;  // flips the display 90 degrees if master
+  } else{
+    return OLED_ROTATION_180;  // flips the display 180 degrees if offhand
   }
   return rotation;
 }
@@ -221,12 +221,10 @@ void oled_write_layer_state(void){
 
 void oled_write_host_led_state(void) {
     const led_t led_state = host_keyboard_led_state();
-    oled_write_P(PSTR("NL:"), false);
-    oled_write_P(led_state.num_lock ? PSTR("On") : PSTR("- "), false);
-    oled_write_P(PSTR("CL:"), false);
-    oled_write_P(led_state.caps_lock ? PSTR("On") : PSTR("- "), false);
-    oled_write_P(PSTR("SL:"), false);
-    oled_write_ln_P(led_state.scroll_lock ? PSTR("On") : PSTR("- "), false);
+    oled_write_P(PSTR("Locks"), false);
+    oled_write_P(led_state.num_lock ? PSTR("N ") : PSTR("- "), false);
+    oled_write_P(led_state.caps_lock ? PSTR("C ") : PSTR("- "), false);
+    oled_write_ln_P(led_state.scroll_lock ? PSTR("S") : PSTR("-"), false);
 }
 
 static unsigned int type_count = 0;
