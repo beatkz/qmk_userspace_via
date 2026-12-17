@@ -87,12 +87,12 @@ detect_and_update_repo() {
     if [ "$IS_QMK" = true ]; then
         # QMK firmware repo
         echo "QMK repository detected - merging upstream/master and updating submodules..."
-        git merge --no-edit upstream/master || { echo "Error: git merge failed."; exit 1; }
+        git merge --no-edit -X theirs upstream/master || { echo "Error: git merge failed."; exit 1; }
         make git-submodule || { echo "Warning: make git-submodule failed."; }
     elif [ "$IS_US_VIA" = true ]; then
         # VIA userspace repo
         echo "VIA userspace repository detected - merging upstream/main..."
-        git merge --no-edit upstream/main || { echo "Error: git merge failed."; exit 1; }
+        git merge --no-edit -X theirs upstream/main || { echo "Error: git merge failed."; exit 1; }
     else
         echo "Error: Unknown repository type based on readme title."
         echo "Supported:"
